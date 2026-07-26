@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   if (event?.type === "checkout.session.completed") {
     const session = event.data.object;
     await connectDb();
-    await Order.findById(session?.metadata?.orderId, { isPaid: true });
+    await Order.findByIdAndUpdate(session?.metadata?.orderId, { isPaid: true });
   }
   return NextResponse.json({ recieved: true }, { status: 200 });
 }
